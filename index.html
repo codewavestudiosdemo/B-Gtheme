@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIME STUDIO 1.8 | The Gold Standard</title>
+    
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    
+    <!-- ICONS & ANIMATION -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- 1. LUXURY VARIABLES --- */
+        :root {
+            --bg-deep: #050505;
+            --bg-panel: #0a0a0a;
+            --gold-main: #D4AF37;
+            --gold-light: #F4DFB6;
+            --gold-dim: #8a7038;
+            --text-white: #f0f0f0;
+            --text-grey: #a0a0a0;
+            --font-royal: 'Cinzel', serif;
+            --font-elegant: 'Cormorant Garamond', serif;
+            --font-clean: 'Montserrat', sans-serif;
+        }
+
+        /* --- 2. GLOBAL RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-white);
+            font-family: var(--font-clean);
+            overflow-x: hidden;
+        }
+
+        /* --- 3. TYPOGRAPHY --- */
+        h1, h2, h3, h4 { font-family: var(--font-royal); text-transform: uppercase; letter-spacing: 2px; }
+        .gold-text { 
+            background: linear-gradient(45deg, var(--gold-dim), var(--gold-light), var(--gold-main));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .serif { font-family: var(--font-elegant); font-style: italic; }
+        
+        /* --- 4. PRELOADER --- */
+        #preloader {
+            position: fixed; inset: 0; background: #000; z-index: 10000;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 1s ease;
+        }
+        .loader-logo {
+            font-family: var(--font-royal); font-size: 3rem; color: var(--gold-main);
+            animation: glow 2s infinite alternate;
+        }
+        @keyframes glow { from { text-shadow: 0 0 10px #333; } to { text-shadow: 0 0 30px var(--gold-main); } }
+
+        /* --- 5. NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 30px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; transition: 0.5s;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+        }
+        nav.scrolled { background: rgba(5,5,5,0.95); padding: 15px 5%; border-bottom: 1px solid rgba(212,175,55,0.2); }
+        .logo { font-family: var(--font-royal); font-size: 1.5rem; color: #fff; font-weight: 700; }
+        .logo span { color: var(--gold-main); }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; transition: 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 1px; background: var(--gold-main); transition: 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            padding: 10px 30px; border: 1px solid var(--gold-main); color: var(--gold-main);
+            text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; transition: 0.3s;
+        }
+        .nav-cta:hover { background: var(--gold-main); color: #000; }
+
+        /* --- 6. HERO SECTION --- */
+        header {
+            height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: url('https://images.unsplash.com/photo-1511285560982-1356c11d4606?q=80&w=2080') no-repeat center center/cover;
+            background-attachment: fixed; /* Parallax */
+        }
+        .overlay { position: absolute; inset: 0; background: radial-gradient(circle, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.9) 100%); }
+        .hero-content { position: relative; z-index: 2; max-width: 900px; padding: 0 20px; }
+        .hero-subtitle { font-family: var(--font-clean); color: var(--gold-main); letter-spacing: 5px; font-size: 1rem; margin-bottom: 20px; display: block; }
+        .hero-title { font-size: clamp(3rem, 8vw, 6rem); line-height: 1.1; margin-bottom: 30px; color: #fff; }
+        .hero-desc { font-family: var(--font-elegant); font-size: 1.5rem; color: #ccc; margin-bottom: 50px; }
+        .btn-gold {
+            padding: 18px 50px; background: var(--gold-main); color: #000; font-family: var(--font-royal);
+            font-weight: 700; letter-spacing: 3px; border: none; transition: 0.4s; display: inline-block;
+            text-decoration: none; position: relative; overflow: hidden; cursor: pointer;
+        }
+        .btn-gold:hover { background: #fff; color: #000; box-shadow: 0 0 20px rgba(212,175,55,0.6); }
+
+        /* --- 7. STATS STRIP --- */
+        .stats-strip {
+            display: flex; justify-content: space-around; padding: 60px 5%;
+            background: #080808; border-bottom: 1px solid #111; flex-wrap: wrap; gap: 30px;
+        }
+        .stat-item { text-align: center; }
+        .stat-num { font-family: var(--font-royal); font-size: 2.5rem; color: var(--gold-main); display: block; }
+        .stat-label { font-size: 0.8rem; letter-spacing: 2px; color: #666; text-transform: uppercase; }
+
+        /* --- 8. ABOUT SECTION --- */
+        .about-sec { padding: 120px 8%; display: flex; align-items: center; gap: 80px; flex-wrap: wrap; background: var(--bg-deep); }
+        .about-img-box { flex: 1; min-width: 350px; position: relative; }
+        .about-img { width: 100%; border: 1px solid #222; filter: grayscale(100%) contrast(1.2); transition: 0.5s; }
+        .about-img:hover { filter: grayscale(0%); border-color: var(--gold-main); }
+        .about-frame { position: absolute; top: 20px; left: -20px; width: 100%; height: 100%; border: 1px solid var(--gold-dim); z-index: -1; }
+        .about-content { flex: 1; min-width: 350px; }
+        .section-tag { color: var(--gold-main); letter-spacing: 4px; font-size: 0.9rem; font-weight: 600; margin-bottom: 20px; display: block; }
+        .section-head { font-size: 3rem; margin-bottom: 30px; line-height: 1.2; }
+        .text-body { font-family: var(--font-elegant); font-size: 1.4rem; color: #999; line-height: 1.6; margin-bottom: 30px; }
+
+        /* --- 9. SERVICES (CARDS) --- */
+        .services-sec { padding: 120px 8%; background: var(--bg-panel); }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px; }
+        .srv-card {
+            background: #000; padding: 50px 30px; border: 1px solid #1a1a1a; transition: 0.4s;
+            position: relative; overflow: hidden; group;
+        }
+        .srv-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0;
+            background: var(--gold-main); transition: 0.4s;
+        }
+        .srv-card:hover { transform: translateY(-10px); border-color: #333; }
+        .srv-card:hover::before { height: 100%; }
+        .srv-icon { font-size: 2.5rem; color: var(--gold-main); margin-bottom: 30px; }
+        .srv-title { font-size: 1.4rem; margin-bottom: 15px; color: #fff; }
+        .srv-desc { font-size: 0.9rem; color: #666; line-height: 1.8; margin-bottom: 25px; }
+        .srv-list { list-style: none; }
+        .srv-list li { color: #888; font-size: 0.85rem; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .srv-list li i { color: var(--gold-dim); font-size: 0.6rem; }
+
+        /* --- 10. PROCESS (STEPS) --- */
+        .process-sec { padding: 120px 8%; text-align: center; background: url('https://www.transparenttextures.com/patterns/cubes.png'); }
+        .step-container { display: flex; justify-content: space-between; margin-top: 80px; flex-wrap: wrap; gap: 30px; position: relative; }
+        .step-container::after { 
+            content: ''; position: absolute; top: 40px; left: 0; width: 100%; height: 1px; 
+            background: linear-gradient(90deg, transparent, #333, transparent); z-index: 0; 
+        }
+        .step { position: relative; z-index: 1; flex: 1; min-width: 200px; }
+        .step-num { 
+            width: 80px; height: 80px; background: #000; border: 1px solid var(--gold-main); 
+            border-radius: 50%; margin: 0 auto 30px; display: flex; align-items: center; 
+            justify-content: center; font-family: var(--font-royal); font-size: 1.5rem; color: var(--gold-main);
+            transition: 0.4s;
+        }
+        .step:hover .step-num { background: var(--gold-main); color: #000; box-shadow: 0 0 25px rgba(212,175,55,0.4); }
+        .step h4 { font-size: 1.1rem; margin-bottom: 15px; color: #fff; }
+        .step p { font-size: 0.9rem; color: #666; max-width: 200px; margin: 0 auto; }
+
+        /* --- 11. GALLERY (MASONRY) --- */
+        .gallery-sec { padding: 100px 2%; background: #000; }
+        .filter-bar { display: flex; justify-content: center; gap: 30px; margin-bottom: 60px; flex-wrap: wrap; }
+        .filter-btn { 
+            background: transparent; border: none; color: #666; font-family: var(--font-royal); 
+            font-size: 0.9rem; cursor: pointer; letter-spacing: 2px; transition: 0.3s; padding-bottom: 5px;
+        }
+        .filter-btn.active, .filter-btn:hover { color: var(--gold-main); border-bottom: 1px solid var(--gold-main); }
+        
+        .masonry-grid { column-count: 4; column-gap: 15px; }
+        .g-item { break-inside: avoid; margin-bottom: 15px; position: relative; overflow: hidden; }
+        .g-item img { width: 100%; display: block; transition: 0.8s; filter: grayscale(30%); }
+        .g-item:hover img { transform: scale(1.05); filter: grayscale(0%); }
+        .g-overlay {
+            position: absolute; inset: 0; background: rgba(0,0,0,0.7); opacity: 0;
+            display: flex; align-items: center; justify-content: center; flex-direction: column; transition: 0.4s;
+        }
+        .g-item:hover .g-overlay { opacity: 1; }
+        .g-title { font-family: var(--font-royal); color: var(--gold-main); letter-spacing: 3px; margin-bottom: 10px; transform: translateY(20px); transition: 0.4s; }
+        .g-item:hover .g-title { transform: translateY(0); }
+
+        /* --- 12. VIDEO SHOWCASE --- */
+        .video-sec { padding: 120px 8%; background: #080808; text-align: center; }
+        .video-wrapper { 
+            max-width: 1000px; margin: 50px auto 0; position: relative; 
+            border: 1px solid #333; padding: 10px; 
+        }
+        .video-wrapper iframe { width: 100%; aspect-ratio: 16/9; display: block; }
+
+        /* --- 13. FAQ ACCORDION --- */
+        .faq-sec { padding: 120px 20%; background: var(--bg-deep); }
+        .accordion-item { border-bottom: 1px solid #222; margin-bottom: 20px; }
+        .accordion-header { 
+            padding: 25px 0; display: flex; justify-content: space-between; align-items: center; 
+            cursor: pointer; font-family: var(--font-royal); font-size: 1.1rem; color: #ddd;
+        }
+        .accordion-content { max-height: 0; overflow: hidden; transition: 0.4s ease; }
+        .accordion-content p { padding-bottom: 25px; color: #777; font-family: var(--font-clean); line-height: 1.6; }
+        .active .accordion-header { color: var(--gold-main); }
+        .active .accordion-content { max-height: 200px; }
+        .icon-plus { transition: 0.3s; }
+        .active .icon-plus { transform: rotate(45deg); color: var(--gold-main); }
+
+        /* --- 14. FOOTER --- */
+        footer { background: #000; padding: 100px 5% 40px; border-top: 1px solid #1a1a1a; }
+        .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px; }
+        .foot-about h2 { font-size: 2rem; color: #fff; margin-bottom: 20px; }
+        .foot-about p { color: #666; line-height: 1.6; max-width: 400px; }
+        .foot-col h4 { color: var(--gold-main); margin-bottom: 25px; font-size: 0.9rem; }
+        .foot-col ul { list-style: none; }
+        .foot-col ul li { margin-bottom: 15px; }
+        .foot-col ul li a { color: #888; text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        .foot-col ul li a:hover { color: #fff; padding-left: 5px; }
+        .social-icons a { 
+            width: 45px; height: 45px; border: 1px solid #333; display: inline-flex; 
+            align-items: center; justify-content: center; color: #fff; margin-right: 10px; transition: 0.3s;
+        }
+        .social-icons a:hover { border-color: var(--gold-main); color: var(--gold-main); }
+        .foot-bottom { border-top: 1px solid #111; padding-top: 40px; display: flex; justify-content: space-between; color: #444; font-size: 0.8rem; letter-spacing: 2px; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .masonry-grid { column-count: 2; }
+            .foot-grid { grid-template-columns: 1fr 1fr; }
+            .step-container::after { display: none; }
+        }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .masonry-grid { column-count: 1; }
+            .foot-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .faq-sec { padding: 100px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="loader-logo">PRIME STUDIO 1.8</div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <a href="#" class="logo">PRIME<span>STUDIO 1.8</span></a>
+        <div class="nav-links">
+            <a href="#about">THE ARTIST</a>
+            <a href="#services">COLLECTIONS</a>
+            <a href="#process">JOURNEY</a>
+            <a href="#gallery">PORTFOLIO</a>
+            <a href="#faq">FAQ</a>
+        </div>
+        <a href="#contact" class="nav-cta">INQUIRE</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home">
+        <div class="overlay"></div>
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1500">
+            <span class="hero-subtitle">EST. 2000 • GORAKHPUR</span>
+            <h1 class="hero-title">Elegance.<br>Emotion.<br><span class="gold-text">Eternity.</span></h1>
+            <p class="hero-desc">More than photography. We craft visual heirlooms for generations to come.</p>
+            <a href="#contact" class="btn-gold">START YOUR LEGACY</a>
+        </div>
+    </header>
+
+    <!-- STATS STRIP -->
+    <div class="stats-strip">
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
+            <span class="stat-num">23+</span>
+            <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+            <span class="stat-num">1500+</span>
+            <span class="stat-label">Weddings Covered</span>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Client Satisfaction</span>
+        </div>
+        <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+            <span class="stat-num">4K</span>
+            <span class="stat-label">Cinema Quality</span>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-sec" id="about">
+        <div class="about-img-box" data-aos="fade-right">
+            <div class="about-frame"></div>
+            <img src="https://images.unsplash.com/photo-1554048612-387768052bf7?q=80&w=1000" alt="Shivam Sahani" class="about-img">
+        </div>
+        <div class="about-content" data-aos="fade-left">
+            <span class="section-tag">THE VISIONARY</span>
+            <h2 class="section-head">SHIVAM SAHANI</h2>
+            <p class="text-body">"To photograph is to hold one's breath, when all faculties converge to capture fleeting reality."</p>
+            <p class="text-body">Formerly known as <strong>Raj Art Photo Studio</strong>, we have evolved into a luxury visual house. Prime Studio 1.8 isn't just about clicking buttons; it's about understanding the subtle nuances of Indian traditions and blending them with modern, high-fashion editorial aesthetics.</p>
+            <div style="margin-top: 40px;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_sample.svg/1200px-Signature_sample.svg.png" style="width: 150px; filter: invert(1);" alt="Signature">
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-sec" id="services">
+        <div style="text-align: center;" data-aos="fade-up">
+            <span class="section-tag">OUR CRAFT</span>
+            <h2 class="section-head">BESPOKE COLLECTIONS</h2>
+        </div>
+        <div class="grid-3">
+            <!-- Service 1 -->
+            <div class="srv-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-video srv-icon"></i>
+                <h3 class="srv-title">Wedding Cinema</h3>
+                <p class="srv-desc">A complete feature film of your wedding days. We use cinematic color grading, drone shots, and emotional audio mastering.</p>
+                <ul class="srv-list">
+                    <li><i class="fas fa-star"></i> 4K Ultra HD Resolution</li>
+                    <li><i class="fas fa-star"></i> Multi-Camera Setup</li>
+                    <li><i class="fas fa-star"></i> Drone Cinematography</li>
+                </ul>
+            </div>
+            <!-- Service 2 -->
+            <div class="srv-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-camera-retro srv-icon"></i>
+                <h3 class="srv-title">Candid Art</h3>
+                <p class="srv-desc">Unposed, raw, and real. We capture the laughter, the tears, and the stolen glances without interrupting the moment.</p>
+                <ul class="srv-list">
+                    <li><i class="fas fa-star"></i> Prime Lens Photography</li>
+                    <li><i class="fas fa-star"></i> Editorial Retouching</li>
+                    <li><i class="fas fa-star"></i> 300+ Processed Images</li>
+                </ul>
+            </div>
+            <!-- Service 3 -->
+            <div class="srv-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-child srv-icon"></i>
+                <h3 class="srv-title">Little Wonders</h3>
+                <p class="srv-desc">A specialized division for Newborn and Maternity shoots. A safe, heated studio environment for your little ones.</p>
+                <ul class="srv-list">
+                    <li><i class="fas fa-star"></i> Creative Props & Themes</li>
+                    <li><i class="fas fa-star"></i> Maternity Gowns Available</li>
+                    <li><i class="fas fa-star"></i> Safe Handling Certified</li>
+                </ul>
+            </div>
+            <!-- Service 4 -->
+            <div class="srv-card" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-plane-departure srv-icon"></i>
+                <h3 class="srv-title">Pre-Wedding</h3>
+                <p class="srv-desc">Let's tell your love story before the big day. Thematic scripts, exotic locations, and Bollywood-style direction.</p>
+                <ul class="srv-list">
+                    <li><i class="fas fa-star"></i> Concept Development</li>
+                    <li><i class="fas fa-star"></i> Stylist Consultation</li>
+                    <li><i class="fas fa-star"></i> "Save the Date" Teaser</li>
+                </ul>
+            </div>
+            <!-- Service 5 -->
+            <div class="srv-card" data-aos="fade-up" data-aos-delay="500">
+                <i class="fas fa-book-open srv-icon"></i>
+                <h3 class="srv-title">Heritage Albums</h3>
+                <p class="srv-desc">Physical memories. Handcrafted Italian leather albums with non-tearable, archival quality paper.</p>
+                <ul class="srv-list">
+                    <li><i class="fas fa-star"></i> Layflat Binding</li>
+                    <li><i class="fas fa-star"></i> Custom Embossing</li>
+                    <li><i class="fas fa-star"></i> Lifetime Warranty</li>
+                </ul>
+            </div>
+            <!-- Service 6 -->
+            <div class="srv-card" data-aos="fade-up" data-aos-delay="600">
+                <i class="fas fa-briefcase srv-icon"></i>
+                <h3 class="srv-title">Commercial</h3>
+                <p class="srv-desc">Elevate your brand with high-end product photography, corporate headshots, and ad films.</p>
+                <ul class="srv-list">
+                    <li><i class="fas fa-star"></i> Brand Storytelling</li>
+                    <li><i class="fas fa-star"></i> Studio Lighting</li>
+                    <li><i class="fas fa-star"></i> Fast Turnaround</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process-sec" id="process">
+        <span class="section-tag">METHODOLOGY</span>
+        <h2 class="section-head">THE LUXURY EXPERIENCE</h2>
+        <div class="step-container">
+            <div class="step" data-aos="fade-up">
+                <div class="step-num">01</div>
+                <h4>CONSULTATION</h4>
+                <p>We meet over coffee to understand your vision, style preferences, and itinerary.</p>
+            </div>
+            <div class="step" data-aos="fade-up" data-aos-delay="100">
+                <div class="step-num">02</div>
+                <h4>PRODUCTION</h4>
+                <p>Our senior team executes the shoot with high-end gear and artistic direction.</p>
+            </div>
+            <div class="step" data-aos="fade-up" data-aos-delay="200">
+                <div class="step-num">03</div>
+                <h4>POST-PROCESSING</h4>
+                <p>Meticulous culling, color grading, and editing in our editing suite.</p>
+            </div>
+            <div class="step" data-aos="fade-up" data-aos-delay="300">
+                <div class="step-num">04</div>
+                <h4>THE REVEAL</h4>
+                <p>Delivery of your master films and albums in our signature luxury packaging.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="gallery-sec" id="gallery">
+        <div style="text-align: center; margin-bottom: 50px;" data-aos="fade-up">
+            <span class="section-tag">SELECTED WORKS</span>
+            <h2 class="section-head">VISUAL MASTERPIECES</h2>
+        </div>
+        
+        <div class="filter-bar" data-aos="fade-up">
+            <button class="filter-btn active">ALL</button>
+            <button class="filter-btn">WEDDINGS</button>
+            <button class="filter-btn">PORTRAITS</button>
+            <button class="filter-btn">BLACK & WHITE</button>
+        </div>
+
+        <div class="masonry-grid">
+            <!-- Item 1 -->
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=800" alt="Wedding Detail">
+                <div class="g-overlay"><h4 class="g-title">ROYAL VOWS</h4></div>
+            </div>
+            <!-- Item 2 -->
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=800" alt="Indian Bride">
+                <div class="g-overlay"><h4 class="g-title">THE BRIDE</h4></div>
+            </div>
+            <!-- Item 3 -->
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?q=80&w=800" alt="Couple">
+                <div class="g-overlay"><h4 class="g-title">GOLDEN HOUR</h4></div>
+            </div>
+            <!-- Item 4 -->
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800" alt="Decor">
+                <div class="g-overlay"><h4 class="g-title">AMBIANCE</h4></div>
+            </div>
+            <!-- Item 5 -->
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1549417229-aa67d3263c09?q=80&w=800" alt="Black and White">
+                <div class="g-overlay"><h4 class="g-title">TIMELESS</h4></div>
+            </div>
+            <!-- Item 6 -->
+            <div class="g-item">
+                <img src="https://images.unsplash.com/photo-1628891396117-646b158444a1?q=80&w=800" alt="Baby">
+                <div class="g-overlay"><h4 class="g-title">INNOCENCE</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO TEASER -->
+    <section class="video-sec">
+        <span class="section-tag">CINEMATOGRAPHY</span>
+        <h2 class="section-head">WITNESS THE MAGIC</h2>
+        <div class="video-wrapper" data-aos="zoom-in">
+            <!-- Placeholder for YouTube Embed -->
+            <iframe src="https://www.youtube.com/embed/tyBJioe8gOs?controls=0&rel=0" title="Prime Studio 1.8 Cinematic Teaser" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-sec" id="faq">
+        <h2 class="section-head" style="text-align: center; margin-bottom: 50px;">FREQUENTLY ASKED</h2>
+        
+        <div class="accordion-item" data-aos="fade-up">
+            <div class="accordion-header">
+                <span>Do you travel for destination weddings?</span>
+                <i class="fas fa-plus icon-plus"></i>
+            </div>
+            <div class="accordion-content">
+                <p>Absolutely. While we are based in Gorakhpur, our team travels globally. We handle our own travel and stay logistics to ensure a seamless experience for you.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-aos="fade-up">
+            <div class="accordion-header">
+                <span>What are your deliverables?</span>
+                <i class="fas fa-plus icon-plus"></i>
+            </div>
+            <div class="accordion-content">
+                <p>Depending on your package, deliverables include a 3-5 minute Cinematic Teaser, a 20-40 minute Wedding Film, 300-500 edited photographs, and a handcrafted Canvera or Italian album.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item" data-aos="fade-up">
+            <div class="accordion-header">
+                <span>How far in advance should we book?</span>
+                <i class="fas fa-plus icon-plus"></i>
+            </div>
+            <div class="accordion-content">
+                <p>We accept a limited number of commissions per year to maintain quality. We recommend booking 6-8 months in advance, especially for dates during peak wedding season (Nov-Feb).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact">
+        <div class="foot-grid">
+            <div class="foot-about">
+                <h2>PRIME STUDIO <span style="color:var(--gold-main)">1.8</span></h2>
+                <p>Capturing the essence of life's most beautiful moments with a touch of royal elegance. The gold standard in visual storytelling.</p>
+                <div class="social-icons" style="margin-top: 30px;">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="foot-col">
+                <h4>QUICK LINKS</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">The Artist</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Portfolio</a></li>
+                </ul>
+            </div>
+
+            <div class="foot-col">
+                <h4>SERVICES</h4>
+                <ul>
+                    <li><a href="#">Wedding Cinema</a></li>
+                    <li><a href="#">Candid Photography</a></li>
+                    <li><a href="#">Pre-Wedding</a></li>
+                    <li><a href="#">Fashion & Commercial</a></li>
+                </ul>
+            </div>
+
+            <div class="foot-col">
+                <h4>CONTACT</h4>
+                <ul>
+                    <li style="color:#888;"><i class="fas fa-map-marker-alt" style="color:var(--gold-main); margin-right:10px;"></i> Mohaddipur, Gorakhpur, UP 273001</li>
+                    <li style="color:#888;"><i class="fas fa-phone" style="color:var(--gold-main); margin-right:10px;"></i> +91 85730 05081</li>
+                    <li style="color:#888;"><i class="fas fa-envelope" style="color:var(--gold-main); margin-right:10px;"></i> hello@primestudio.in</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="foot-bottom">
+            <span>© 2026 PRIME STUDIO 1.8. ALL RIGHTS RESERVED.</span>
+            <span>DESIGNED BY CODEWAVE STUDIOUS</span>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/918573005081" target="_blank" style="position:fixed; bottom:30px; right:30px; background:#25d366; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; color:#fff; z-index:9999; box-shadow: 0 0 20px rgba(37,211,102,0.4);">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 1. INIT ANIMATIONS
+        AOS.init({ once: true, offset: 100 });
+
+        // 2. PRELOADER
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => { preloader.style.display = 'none'; }, 1000);
+            }, 1500);
+        });
+
+        // 3. NAVBAR SCROLL EFFECT
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // 4. ACCORDION LOGIC
+        const accItems = document.querySelectorAll('.accordion-header');
+        accItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const parent = item.parentElement;
+                parent.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
